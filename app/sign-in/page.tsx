@@ -1,11 +1,2 @@
-import React from 'react';
-
-const SignInPage = () => {
-    return (
-        <div>
-            Sign In
-        </div>
-    );
-};
-
-export default SignInPage;
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/login"); }
