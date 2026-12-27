@@ -63,6 +63,7 @@ export default function OrderDetail({ id, sellerView = false }: { id: string; se
           <div className="flex flex-wrap gap-2">
             {!sellerView && o.status === "shipped" && <button onClick={() => patchStatus("delivered")} className={btn}>Mark as Delivered</button>}
             {sellerView && o.status === "confirmed" && o.paymentStatus === "paid" && <button onClick={() => patchStatus("shipped")} className={btn}>Mark as Shipped</button>}
+            {sellerView && o.status === "shipped" && <button onClick={() => patchStatus("delivered")} className={btn}>Mark as Delivered</button>}
             {!sellerView && o.paymentStatus === "unpaid" && o.status === "pending" && <>
               <button onClick={retryPay} className={btn}>Retry Payment</button>
               <button onClick={syncStatus} className={btnGhost}>Check Payment Status</button>
