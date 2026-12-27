@@ -16,7 +16,6 @@ function ShopInner() {
 
   useEffect(() => { api("/api/categories").then(setCats).catch(() => {}); }, []);
   useEffect(() => {
-    setData(null);
     const q = new URLSearchParams(sp.toString());
     if (!q.get("limit")) q.set("limit", "12");
     api(`/api/listings?${q.toString()}`).then(setData).catch(e => setErr(e.message));

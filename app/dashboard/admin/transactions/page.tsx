@@ -8,7 +8,7 @@ export default function Transactions() {
   const [rows, setRows] = useState<any[] | null>(null);
   const [err, setErr] = useState("");
   const [status, setStatus] = useState("");
-  useEffect(() => { setRows(null); api(`/api/notifications/transactions/admin${status ? `?status=${status}` : ""}`).then(setRows).catch(e => setErr(e.message)); }, [status]);
+  useEffect(() => { api(`/api/notifications/transactions/admin${status ? `?status=${status}` : ""}`).then(setRows).catch(e => setErr(e.message)); }, [status]);
   return <div>
     <PageTitle title="Manage Transactions" sub="Stripe payments recorded in MongoDB (no webhook — verified server-side)." />
     <div className="mb-4 max-w-[220px]"><select className={inputCls} value={status} onChange={e => setStatus(e.target.value)}>

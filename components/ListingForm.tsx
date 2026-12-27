@@ -11,9 +11,11 @@ export default function ListingForm({ initial, id }: { initial?: any; id?: strin
   const [f, setF] = useState({ title: "", description: "", categoryId: "", condition: "used", price: "", location: "", images: "" });
   const [busy, setBusy] = useState(false);
   useEffect(() => { api("/api/categories").then(setCats).catch(() => {}); }, []);
-  useEffect(() => {
-    if (initial) setF({ title: initial.title, description: initial.description, categoryId: String(initial.categoryId), condition: initial.condition, price: String(initial.price), location: initial.location || "", images: (initial.images || []).join("\n") });
-  }, [initial]);
+  const [seededFor, setSeededFor] = useState<string | null>(null);
+  if (initial && seededFor !== String(initial._id)) {
+    setSeededFor(String(initial._id));
+    setF({ title: initial.title, description: initial.description, categoryId: String(initial.categoryId), condition: initial.condition, price: String(initial.price), location: initial.location || "", images: (initial.images || []).join("\n") });
+  }
   async function submit(e: any) {
     e.preventDefault();
     const errs: string[] = [];

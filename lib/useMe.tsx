@@ -17,7 +17,6 @@ export function useMe() {
   const reload = () => {
     if (isPending) return;
     if (!session?.user) { setMe(null); setLoading(false); return; }
-    setLoading(true);
     api<Me>("/api/users/me")
       .then(u => { setMe(u); setError(""); })
       .catch(e => setError(e.message))

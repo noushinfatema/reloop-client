@@ -18,7 +18,8 @@ export function ProfileForm({ seller = false }: { seller?: boolean }) {
   const { me, reload } = useMe();
   const [f, setF] = useState<any>(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { if (me && !f) setF({ name: me.name, phone: me.phone || "", address: me.address || "", profileImage: me.profileImage || me.image || "", businessName: me.businessName || "", businessDescription: me.businessDescription || "" }); }, [me, f]);
+  // Adjust-state-during-render pattern (avoids setState-in-effect lint + extra render).
+  if (me && !f) setF({ name: me.name, phone: me.phone || "", address: me.address || "", profileImage: me.profileImage || me.image || "", businessName: me.businessName || "", businessDescription: me.businessDescription || "" });
   if (!f) return <Skeleton className="h-64" />;
   async function save(e: any) {
     e.preventDefault(); setBusy(true);
@@ -66,7 +67,7 @@ export function OrdersTable({ as, base }: { as: "buyer" | "seller" | "admin"; ba
   const [status, setStatus] = useState("");
   const q = status ? `?status=${status}` : "";
   const path = as === "admin" ? `/api/orders/admin/all${q}` : `/api/orders?as=${as}${status ? `&status=${status}` : ""}`;
-  useEffect(() => { setData(null); api(path).then(setData).catch(e => setErr(e.message)); }, [path]); // eslint-disable-line
+  useEffect(() => { api(path).then(setData).catch(e => setErr(e.message)); }, [path]); // eslint-disable-line
   if (err) return <Empty title="Couldn't load orders" hint={err} />;
   if (!data) return <Skeleton className="h-64" />;
   if (!data.orders?.length) return <Empty title="No orders yet" hint={as === "seller" ? "Sales will appear here once buyers pay." : "When you buy something, it will show up here."} />;

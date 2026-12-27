@@ -15,14 +15,14 @@ export default function ListingDetail({ params }: { params: Promise<{ id: string
   const [err, setErr] = useState("");
   const [addr, setAddr] = useState("");
   const [buying, setBuying] = useState(false);
-  const [inWish, setInWish] = useState(false);
+  const [wishOverride, setWishOverride] = useState<boolean | null>(null);
+  const inWish = wishOverride ?? !!me?.wishlist?.includes(id);
+  const setInWish = (v: boolean) => setWishOverride(v);
+  void sp;
 
   useEffect(() => {
     api(`/api/listings/${id}`).then(setData).catch(e => setErr(e.message));
-    if (signedIn) setAddr(sp.get("next") ? "" : "");
   }, [id]); // eslint-disable-line
-
-  useEffect(() => { if (me?.wishlist?.includes(id)) setInWish(true); }, [me, id]);
 
   async function buy() {
     if (!signedIn) { router.push(`/login?next=${encodeURIComponent(`/listings/${id}`)}`); return; }
