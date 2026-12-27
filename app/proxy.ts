@@ -10,7 +10,9 @@ export async function proxy(request : NextRequest) { // tells typescript that re
 
   // Check if the user is authenticated
   if (!session?.user) {
-    return NextResponse.redirect(new URL("/login", request.url));
+    const url = new URL("/login", request.url);
+    url.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
+    return NextResponse.redirect(url);
   }
 
   // Allow authenticated users to continue
@@ -18,5 +20,5 @@ export async function proxy(request : NextRequest) { // tells typescript that re
 }
 
 export const config = {
-  matcher: ["/protected", "/protected/:path*"], //here will be the name of the route you want to protect
+  matcher: ["/dashboard/:path*"],
 };
