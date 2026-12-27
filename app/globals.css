@@ -48,24 +48,24 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
+    --background: #012A23;
+    --foreground: #F9EFDB;
+    --card: #04382E;
+    --card-foreground: #F9EFDB;
+    --popover: #04382E;
+    --popover-foreground: #F9EFDB;
+    --primary: #C12589;
+    --primary-foreground: #ffffff;
+    --secondary: #064437;
     --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --muted: #064437;
+    --muted-foreground: #d8cdb2;
+    --accent: #064437;
+    --accent-foreground: #F9EFDB;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --border: #0c5546;
+    --input: #0c5546;
+    --ring: #C12589;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -127,3 +127,5 @@
     @apply font-sans;
     }
 }
+body{background:#012A23;color:#F9EFDB}
+input,select,textarea{background:#04382E;color:#F9EFDB}
