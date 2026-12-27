@@ -2,9 +2,10 @@ import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { Navbar } from "@/components/Navbar"
-import { Footer } from "@/components/Footer"
+
 import { cn } from "@/lib/utils";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'})
@@ -28,8 +29,8 @@ export default function RootLayout({
       
       <body>
         <Navbar/>
-        <ThemeProvider>{children}</ThemeProvider>
-        <Footer
+        <main><ThemeProvider>{children}</ThemeProvider></main>
+        <Footer/>
       </body>
     </html>
   )

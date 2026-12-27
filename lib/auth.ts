@@ -19,7 +19,7 @@ export const auth = betterAuth({
     cookieCache: {
       enabled: true,
       strategy: "jwt",
-      maxAge: 7 * 24 * 60 * 60, // 7 days
+      maxAge: 15 * 24 * 60 * 60, // 15 days
     },
   },
 
