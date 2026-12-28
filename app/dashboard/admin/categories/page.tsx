@@ -4,6 +4,7 @@ import { api } from "@/lib/api";
 import { PageTitle } from "@/components/dash";
 import { Skeleton, Empty, inputCls, btn, btnGhost } from "@/lib/useMe";
 import { toast } from "@/components/Toast";
+import ImageUpload from "@/components/ImageUpload";
 
 export default function AdminCategories() {
   const [rows, setRows] = useState<any[] | null>(null);
@@ -33,7 +34,7 @@ export default function AdminCategories() {
     <form onSubmit={save} className="mb-5 grid gap-2 rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-4 sm:grid-cols-3">
       <input className={inputCls} placeholder="Name *" required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
       <input className={inputCls} placeholder="Description" value={f.description} onChange={e => setF({ ...f, description: e.target.value })} />
-      <input className={inputCls} placeholder="Image URL" value={f.image} onChange={e => setF({ ...f, image: e.target.value })} />
+      <ImageUpload value={f.image} onChange={url => setF(prev => ({ ...prev, image: url }))} label="Upload category image" />
       <div className="flex gap-2"><button className={btn}>{editId ? "Save" : "Add Category"}</button>{editId && <button type="button" className={btnGhost} onClick={() => { setEditId(null); setF({ name: "", description: "", image: "" }); }}>Cancel</button>}</div>
     </form>
     {!rows && !err && <Skeleton className="h-40" />}

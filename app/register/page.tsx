@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { signUp, signIn } from "@/lib/auth-client";
 import { inputCls, btn } from "@/lib/useMe";
 import { toast } from "@/components/Toast";
+import ImageUpload from "@/components/ImageUpload";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -33,7 +34,10 @@ export default function RegisterPage() {
         <form onSubmit={submit} className="mt-5 space-y-3">
           <input className={inputCls} placeholder="Full name" required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
           <input className={inputCls} type="email" placeholder="Email" required value={f.email} onChange={e => setF({ ...f, email: e.target.value })} />
-          <input className={inputCls} placeholder="Profile image URL (optional)" value={f.image} onChange={e => setF({ ...f, image: e.target.value })} />
+          <div>
+            <label className="mb-1.5 block text-sm font-medium">Profile image (optional)</label>
+            <ImageUpload value={f.image} onChange={url => setF(prev => ({ ...prev, image: url }))} label="Upload profile photo" />
+          </div>
           <input className={inputCls} type="password" placeholder="Password" required value={f.password} onChange={e => setF({ ...f, password: e.target.value })} />
           <div>
             <label className="text-sm font-medium">I want to…</label>

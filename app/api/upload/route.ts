@@ -5,8 +5,10 @@ import { auth } from "@/lib/auth";
 // Server-side ImgBB upload. IMGBB_API_KEY is read ONLY here (no NEXT_PUBLIC_
 // prefix), so the key never reaches the browser bundle.
 export async function POST(req: Request) {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) return NextResponse.json({ success: false, message: "Login required to upload images" }, { status: 401 });
+  // Auth is optional here: logged-in sellers upload listing photos, while
+  // brand-new users upload a profile photo during registration (pre-login).
+  // Type/size validation below still applies to every upload.
+  await auth.api.getSession({ headers: await headers() }).catch(() => null);
 
   const key = process.env.IMGBB_API_KEY;
   if (!key) return NextResponse.json({ success: false, message: "Image upload is not configured (IMGBB_API_KEY missing on server)" }, { status: 503 });

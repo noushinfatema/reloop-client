@@ -5,6 +5,7 @@ import { api, fmtPrice } from "@/lib/api";
 import { useMe, inputCls, btn, btnGhost, Skeleton, Empty } from "@/lib/useMe";
 import { toast } from "@/components/Toast";
 import { confirmDialog } from "./Confirm";
+import ImageUpload from "./ImageUpload";
 
 export function PageTitle({ title, sub }: any) {
   return <div className="mb-5"><h1 className="text-2xl font-bold">{title}</h1>{sub && <p className="text-sm text-[#2B211C]/60">{sub}</p>}</div>;
@@ -30,7 +31,10 @@ export function ProfileForm({ seller = false }: { seller?: boolean }) {
     <form onSubmit={save} className="max-w-xl space-y-3 rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-5">
       <p className="text-sm text-[#2B211C]/60">{me?.email} · role: <b>{me?.role}</b>{seller ? ` · seller: ${me?.sellerStatus}` : ""}</p>
       <input className={inputCls} placeholder="Name" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} required />
-      <input className={inputCls} placeholder="Profile image URL" value={f.profileImage} onChange={e => setF({ ...f, profileImage: e.target.value })} />
+      <div>
+        <label className="mb-1.5 block text-sm font-medium">Profile image</label>
+        <ImageUpload value={f.profileImage} onChange={url => setF((prev: any) => ({ ...prev, profileImage: url }))} label="Upload profile photo" />
+      </div>
       <input className={inputCls} placeholder="Phone" value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} />
       <input className={inputCls} placeholder="Address" value={f.address} onChange={e => setF({ ...f, address: e.target.value })} />
       {seller && <>
