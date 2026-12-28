@@ -6,7 +6,7 @@ import { useMe } from "@/lib/useMe";
 import { toast } from "./Toast";
 
 const LINKS: Record<string, [string, string][]> = {
-  user: [["Overview", "/dashboard/user"], ["My Orders", "/dashboard/user/orders"], ["Wishlist", "/dashboard/user/wishlist"], ["My Reviews", "/dashboard/user/reviews"], ["Become a Seller", "/dashboard/user/become-seller"], ["Notifications", "/dashboard/user/notifications"], ["Profile", "/dashboard/user/profile"]],
+  user: [["Overview", "/dashboard/user"], ["My Cart", "/cart"], ["My Orders", "/dashboard/user/orders"], ["Wishlist", "/dashboard/user/wishlist"], ["My Reviews", "/dashboard/user/reviews"], ["Become a Seller", "/dashboard/user/become-seller"], ["Notifications", "/dashboard/user/notifications"], ["Profile", "/dashboard/user/profile"]],
   seller: [["Overview", "/dashboard/seller"], ["My Listings", "/dashboard/seller/listings"], ["Create Listing", "/dashboard/seller/listings/create"], ["My Sales", "/dashboard/seller/sales"], ["My Purchases", "/dashboard/seller/purchases"], ["Notifications", "/dashboard/seller/notifications"], ["Profile", "/dashboard/seller/profile"]],
   admin: [["Overview", "/dashboard/admin"], ["Users", "/dashboard/admin/users"], ["Sellers & Applications", "/dashboard/admin/sellers"], ["Listings", "/dashboard/admin/listings"], ["Categories", "/dashboard/admin/categories"], ["Orders", "/dashboard/admin/orders"], ["Transactions", "/dashboard/admin/transactions"], ["Reviews", "/dashboard/admin/reviews"], ["Profile", "/dashboard/admin/profile"]],
 };

@@ -17,7 +17,13 @@ function SearchIcon() {
 }
 
 export default function Navbar() {
-  const { me, signedIn, loading } = useMe();
+  const { me, signedIn, loading, reload } = useMe();
+  const cartCount = me?.cart?.length || 0;
+  useEffect(() => {
+    const h = () => reload();
+    window.addEventListener("cart-changed", h);
+    return () => window.removeEventListener("cart-changed", h);
+  }, [reload]); // eslint-disable-line
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
   const [catOpen, setCatOpen] = useState(false);
@@ -64,6 +70,10 @@ export default function Navbar() {
 
         {/* Right actions */}
         <div className="relative z-10 ml-auto flex items-center gap-2">
+          <Link href="/cart" aria-label={`Cart, ${cartCount} items`} title="My Cart" className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#DECBB4] bg-[#FFFBF4] text-lg text-[#2B211C] transition hover:border-[#C0502A] hover:text-[#C0502A]">
+            🛒
+            {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C0502A] px-1 text-[11px] font-bold text-white shadow">{cartCount}</span>}
+          </Link>
           <button
             onClick={() => setSearchOpen(v => !v)}
             aria-label="Search listings"

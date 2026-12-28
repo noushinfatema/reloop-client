@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 export type Me = {
   _id: string; name: string; email: string; image?: string; profileImage?: string;
   role: "user" | "seller" | "admin"; sellerStatus?: string; phone?: string; address?: string;
-  businessName?: string; businessDescription?: string; nidOrDocument?: string; isBanned?: boolean; wishlist?: string[];
+  businessName?: string; businessDescription?: string; nidOrDocument?: string; isBanned?: boolean; wishlist?: string[]; cart?: string[];
 };
 
 export function useMe() {

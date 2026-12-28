@@ -2,7 +2,7 @@
 import { use, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { api, fmtPrice, CONDITION_LABEL } from "@/lib/api";
+import { api, fmtPrice, CONDITION_LABEL, cartChanged } from "@/lib/api";
 import { useMe, btn, btnGhost, inputCls, Empty } from "@/lib/useMe";
 import { toast } from "@/components/Toast";
 
@@ -10,7 +10,7 @@ export default function ListingDetail({ params }: { params: Promise<{ id: string
   const { id } = use(params);
   const sp = useSearchParams();
   const router = useRouter();
-  const { me, signedIn } = useMe();
+  const { me, signedIn, loading, reload } = useMe();
   const [data, setData] = useState<any>(null);
   const [err, setErr] = useState("");
   const [addr, setAddr] = useState("");
@@ -20,9 +20,24 @@ export default function ListingDetail({ params }: { params: Promise<{ id: string
   const setInWish = (v: boolean) => setWishOverride(v);
   void sp;
 
+  // Details page is login-gated: guests are sent to login, then returned here.
   useEffect(() => {
-    api(`/api/listings/${id}`).then(setData).catch(e => setErr(e.message));
-  }, [id]); // eslint-disable-line
+    if (!loading && !signedIn) router.replace(`/login?next=${encodeURIComponent(`/listings/${id}`)}`);
+  }, [loading, signedIn, id, router]);
+
+  useEffect(() => {
+    if (signedIn) api(`/api/listings/${id}`).then(setData).catch(e => setErr(e.message));
+  }, [id, signedIn]); // eslint-disable-line
+
+  const inCart = !!me?.cart?.includes(id);
+  async function addToCart() {
+    try {
+      if (inCart) { router.push("/cart"); return; }
+      await api(`/api/users/me/cart/${id}`, { method: "POST" });
+      cartChanged(); reload();
+      toast("Added to cart 🛒");
+    } catch (e: any) { toast(e.message, false); }
+  }
 
   async function buy() {
     if (!signedIn) { router.push(`/login?next=${encodeURIComponent(`/listings/${id}`)}`); return; }
@@ -49,7 +64,7 @@ export default function ListingDetail({ params }: { params: Promise<{ id: string
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <Link href="/shop" className="text-sm text-[#2B211C]/60 hover:text-white">← Back to browse</Link>
+      <Link href="/shop" className="text-sm text-[#2B211C]/60 hover:text-[#C0502A]">← Back to browse</Link>
       <div className="mt-4 grid gap-8 md:grid-cols-2">
         <div>
           <img src={l.images?.[0] || "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=60"} alt={l.title} className="aspect-[4/3] w-full rounded-3xl object-cover" />
@@ -75,10 +90,11 @@ export default function ListingDetail({ params }: { params: Promise<{ id: string
             <textarea className={`${inputCls} mt-2`} rows={2} value={addr} onChange={e => setAddr(e.target.value)} placeholder="House, road, area, city — where should it be delivered?" />
             <div className="mt-3 flex flex-wrap gap-2">
               <button onClick={buy} disabled={buying} className={btn}>{buying ? "Opening Stripe…" : `Buy Now · ${fmtPrice(l.price)}`}</button>
+              <button onClick={addToCart} className={btnGhost}>{inCart ? "🛒 In Cart — View" : "🛒 Add to Cart"}</button>
               <button onClick={wishlist} className={btnGhost}>{inWish ? "❤️ Wishlisted" : "♡ Wishlist"}</button>
             </div>
             <p className="mt-2 text-xs text-[#2B211C]/50">Price is taken from the listing on the server. You&apos;ll pay via Stripe Checkout; payment is verified by our backend when you return.</p>
-          </div> : own ? <p className="mt-6 rounded-xl bg-[#E9DFCE] p-3 text-sm">This is your listing.</p> : <p className="mt-6 rounded-xl bg-amber-500/15 p-3 text-sm text-amber-200">This listing is no longer available for purchase.</p>}
+          </div> : own ? <p className="mt-6 rounded-xl bg-[#E9DFCE] p-3 text-sm">This is your listing.</p> : <p className="mt-6 rounded-xl bg-amber-500/15 p-3 text-sm text-amber-800">This listing is no longer available for purchase.</p>}
         </div>
       </div>
 

@@ -30,3 +30,4 @@ export async function api<T = any>(path: string, opts: RequestInit = {}, retry40
 }
 export const fmtPrice = (n: any) => `৳${Number(n || 0).toLocaleString("en-IN")}`;
 export const CONDITION_LABEL: Record<string, string> = { new: "New", "like-new": "Like New", used: "Used", refurbished: "Refurbished" };
+export function cartChanged() { window.dispatchEvent(new Event("cart-changed")); }
