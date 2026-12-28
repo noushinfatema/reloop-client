@@ -2,10 +2,10 @@
 
 **Community Buy & Sell Marketplace for Pre-Owned Goods** — a full-stack, role-based marketplace where verified sellers list pre-loved products, buyers discover them through advanced search, pay securely via Stripe, and review sellers after delivery. Every listing and seller account is moderated by an admin.
 
-- **Live URL:** _to be deployed (placeholder)_
+- **Live URL:** https://reloop-frontend-eta.vercel.app
 - **Client repo:** https://github.com/noushinfatema/reloop-client
 - **Server repo:** https://github.com/noushinfatema/reloop-server
-- **Brand palette:** Oat Cream `#F3ECE4` · Espresso `#2B211C` · Terracotta `#C0502A` · Mocha Mousse `#A47864` — Fraunces headings + Inter body
+
 
 ## Purpose
 Buying/selling through social-media groups is chaotic and unsafe: no seller verification, no structured search, no secure payment, no accountability. ReLoop centralizes this with verified (admin-approved) sellers, moderated listings, server-side search/filter/sort/pagination, secure Stripe payments with backend verification, buyer reviews, wishlist/cart, notifications, an AI shopping assistant, and full admin oversight/analytics.
