@@ -24,12 +24,6 @@ Buying/selling through social-media groups is chaotic and unsafe: no seller veri
 - **Image upload** — listing photos, profile photos and category images upload through a server route to **ImgBB** (`IMGBB_API_KEY` stays server-side).
 - **Extras** — wishlist, notifications (listing/seller/order/payment events), toasts, confirm dialogs, skeleton loaders, empty states, 404/403 pages, fully responsive.
 
-## Test Credentials (development seed)
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@reloop.test | Demo123! |
-| Buyer (user) | buyer@reloop.test | Demo123! |
-| Approved Seller | seller@reloop.test | Demo123! |
 
 Created by `npm run seed` in `app/` (both servers must be running; override with `SEED_PASSWORD` / `SEED_*_EMAIL`).
 
