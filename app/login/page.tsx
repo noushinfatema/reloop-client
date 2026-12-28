@@ -39,7 +39,7 @@ function LoginInner() {
           <div className="text-right"><button type="button" className="text-xs text-[#2B211C]/60 hover:text-white" onClick={() => toast("Use “Forgot password” via email reset coming from BetterAuth — contact support@reloop.example for now.")}>Forgot password?</button></div>
           <button disabled={busy} className={`${btn} w-full`}>{busy ? "Logging in…" : "Login"}</button>
         </form>
-        <button className="mt-3 w-full rounded-lg border border-[#2B211C]/25 py-2.5 text-sm font-semibold hover:bg-[#EFE6DA]" onClick={() => signIn.social({ provider: "google", callbackURL: "/dashboard/user" })}>Continue with Google</button>
+        <button className="mt-3 w-full rounded-lg border border-[#2B211C]/25 py-2.5 text-sm font-semibold hover:bg-[#EFE6DA]" onClick={async () => { const { error } = await signIn.social({ provider: "google", callbackURL: "/dashboard/user" }); if (error) toast(error.message || "Google sign-in failed — check server GOOGLE_CLIENT_ID/SECRET env", false); }}>Continue with Google</button>
         <p className="mt-4 text-center text-sm text-[#2B211C]/60">New to ReLoop? <Link href="/register" className="font-semibold text-[#C0502A] hover:underline">Register</Link></p>
       </div>
     </div>

@@ -1,4 +1,16 @@
-const BASE = process.env.NEXT_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const DEPLOYED_BACKEND = "https://reloop-backend-bice.vercel.app";
+function resolveBase(): string {
+  const env = (process.env.NEXT_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+  // In production builds NEXT_PUBLIC_* is baked at build time; if it was
+  // missing/localhost then, browser calls would hit the visitor's own
+  // machine ("Network error"). Fall back to the deployed backend whenever
+  // we're served from a non-localhost host. Env still wins when correct.
+  if (typeof window !== "undefined" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+    if (!env || env.includes("localhost") || env.includes("127.0.0.1")) return DEPLOYED_BACKEND;
+  }
+  return env || "http://localhost:8000";
+}
+const BASE = resolveBase();
 
 let cachedToken: { token: string; at: number } | null = null;
 

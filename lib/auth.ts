@@ -13,6 +13,25 @@ import { jwt } from "better-auth/plugins";
 // afterwards. Locally (long-lived dev server) this behaves identically.
 function buildAuth(db: any, client: MongoClient) {
   return betterAuth({
+    // Accept the production domain, localhost, and any Vercel deployment
+    // (preview URLs are unique per build and otherwise fail with
+    // "Invalid origin" even though the app itself is unchanged).
+    trustedOrigins: (request?: Request) => {
+      const origins: (string | undefined)[] = [
+        process.env.BETTER_AUTH_URL,
+        process.env.NEXT_PUBLIC_BASE_URL,
+        "https://reloop-frontend-eta.vercel.app",
+        "http://localhost:3000",
+      ];
+      try {
+        const origin = request?.headers.get("origin");
+        if (origin) {
+          const host = new URL(origin).hostname;
+          if (host.endsWith(".vercel.app") || host === "localhost" || host === "127.0.0.1") origins.push(origin);
+        }
+      } catch {}
+      return origins.filter(Boolean) as string[];
+    },
     emailAndPassword: {
       enabled: true,
       autoSignIn: false,

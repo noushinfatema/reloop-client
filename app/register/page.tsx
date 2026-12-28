@@ -50,7 +50,7 @@ export default function RegisterPage() {
           {errs.length > 0 && <div className="rounded-lg bg-red-500/15 p-3 text-sm text-red-300">{errs.map(x => <p key={x}>• {x}</p>)}</div>}
           <button disabled={busy} className={`${btn} w-full`}>{busy ? "Creating…" : "Register"}</button>
         </form>
-        <button className="mt-3 w-full rounded-lg border border-[#2B211C]/25 py-2.5 text-sm font-semibold hover:bg-[#EFE6DA]" onClick={() => signIn.social({ provider: "google", callbackURL: "/dashboard/user" })}>Continue with Google</button>
+        <button className="mt-3 w-full rounded-lg border border-[#2B211C]/25 py-2.5 text-sm font-semibold hover:bg-[#EFE6DA]" onClick={async () => { const { error } = await signIn.social({ provider: "google", callbackURL: "/dashboard/user" }); if (error) toast(error.message || "Google sign-up failed — check server GOOGLE_CLIENT_ID/SECRET env", false); }}>Continue with Google</button>
         <p className="mt-4 text-center text-sm text-[#2B211C]/60">Already have an account? <Link href="/login" className="font-semibold text-[#C0502A] hover:underline">Login</Link></p>
       </div>
     </div>
