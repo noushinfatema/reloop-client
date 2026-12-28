@@ -1,14 +1,17 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+import { createAuth } from "@/lib/auth";
 
 // Server-side ImgBB upload. IMGBB_API_KEY is read ONLY here (no NEXT_PUBLIC_
 // prefix), so the key never reaches the browser bundle.
 export async function POST(req: Request) {
   // Auth is optional here: logged-in sellers upload listing photos, while
   // brand-new users upload a profile photo during registration (pre-login).
-  // Type/size validation below still applies to every upload.
-  await auth.api.getSession({ headers: await headers() }).catch(() => null);
+  // We still resolve the session (best-effort); type/size validation applies to all.
+  try {
+    const { auth, close } = await createAuth();
+    try { await auth.api.getSession({ headers: await headers() }); } finally { await close(); }
+  } catch { /* anonymous registration upload */ }
 
   const key = process.env.IMGBB_API_KEY;
   if (!key) return NextResponse.json({ success: false, message: "Image upload is not configured (IMGBB_API_KEY missing on server)" }, { status: 503 });

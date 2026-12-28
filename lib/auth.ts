@@ -3,56 +3,79 @@ import { MongoClient, ObjectId } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 
-const client = new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017");
-const db = client.db(process.env.MONGODB_DB || "ReLoop");
-
-export const auth = betterAuth({
-  emailAndPassword: {
-    enabled: true,
-    autoSignIn: false,
-    minPasswordLength: 6, maxPasswordLength: 128,
-  },
-  database: mongodbAdapter(db, { client }),
-  plugins: [jwt()],
-  session: {
-    cookieCache: { enabled: true, strategy: "jwt", maxAge: 15 * 24 * 60 * 60 },
-  },
-  databaseHooks: {
-    user: {
-      create: {
-        after: async (user: any) => {
-          // Sellers start pending; only an admin can approve them.
-          try {
-            const status = user.role === "seller" ? "pending" : "none";
-            let _id: any = user.id;
-            try { _id = new ObjectId(user.id); } catch {}
-            await db.collection("user").updateOne({ _id }, { $set: { sellerStatus: status } });
-          } catch {}
+// Serverless-safe auth factory.
+//
+// On Vercel each function invocation may run in a fresh/frozen container.
+// A module-scope MongoClient goes stale between invocations
+// ("MongoTopologyClosedError: Topology is closed" on every DB-backed auth
+// route), because the adapter never reconnects a closed client. So callers
+// create a short-lived client per request via createAuth() and close it
+// afterwards. Locally (long-lived dev server) this behaves identically.
+function buildAuth(db: any, client: MongoClient) {
+  return betterAuth({
+    emailAndPassword: {
+      enabled: true,
+      autoSignIn: false,
+      minPasswordLength: 6,
+      maxPasswordLength: 128,
+    },
+    // transaction:false — per-request clients in serverless shouldn't rely on
+    // long-lived transaction sessions; standard adapter operations are unaffected.
+    database: mongodbAdapter(db, { client, transaction: false }),
+    plugins: [jwt()],
+    session: {
+      cookieCache: { enabled: true, strategy: "jwt", maxAge: 15 * 24 * 60 * 60 },
+    },
+    databaseHooks: {
+      user: {
+        create: {
+          after: async (user: any) => {
+            // Sellers start pending; only an admin can approve them.
+            try {
+              const status = user.role === "seller" ? "pending" : "none";
+              let _id: any = user.id;
+              try { _id = new ObjectId(user.id); } catch {}
+              await db.collection("user").updateOne({ _id }, { $set: { sellerStatus: status } });
+            } catch {}
+          },
         },
       },
     },
-  },
-  ...(process.env.GOOGLE_CLIENT_ID
-    ? {
-        socialProviders: {
-          google: {
-            clientId: process.env.GOOGLE_CLIENT_ID,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-            mapProfileToUser: () => ({ role: "user" }),
+    ...(process.env.GOOGLE_CLIENT_ID
+      ? {
+          socialProviders: {
+            google: {
+              clientId: process.env.GOOGLE_CLIENT_ID,
+              clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+              mapProfileToUser: () => ({ role: "user" }),
+            },
           },
-        },
-      }
-    : {}),
-  user: {
-    additionalFields: {
-      role: { type: ["user", "seller", "admin"], required: true, input: true, defaultValue: "user" },
-      sellerStatus: { type: ["none", "pending", "approved", "rejected"], required: false, input: false, defaultValue: "none" },
-      phone: { type: "string", required: false, input: true },
-      address: { type: "string", required: false, input: true },
-      businessName: { type: "string", required: false, input: true },
-      businessDescription: { type: "string", required: false, input: true },
-      nidOrDocument: { type: "string", required: false, input: true },
-      isBanned: { type: "boolean", required: false, input: false, defaultValue: false },
+        }
+      : {}),
+    user: {
+      additionalFields: {
+        role: { type: ["user", "seller", "admin"], required: true, input: true, defaultValue: "user" },
+        sellerStatus: { type: ["none", "pending", "approved", "rejected"], required: false, input: false, defaultValue: "none" },
+        phone: { type: "string", required: false, input: true },
+        address: { type: "string", required: false, input: true },
+        businessName: { type: "string", required: false, input: true },
+        businessDescription: { type: "string", required: false, input: true },
+        nidOrDocument: { type: "string", required: false, input: true },
+        isBanned: { type: "boolean", required: false, input: false, defaultValue: false },
+      },
     },
-  },
-});
+  });
+}
+
+export async function createAuth() {
+  const client = new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017", {
+    maxPoolSize: 5,
+    serverSelectionTimeoutMS: 8000,
+  });
+  await client.connect();
+  const db = client.db(process.env.MONGODB_DB || "ReLoop");
+  return {
+    auth: buildAuth(db, client),
+    close: () => client.close().catch(() => {}),
+  };
+}
