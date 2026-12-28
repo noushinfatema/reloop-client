@@ -1,20 +1,18 @@
-export default function Logo({ compact = false }: { compact?: boolean }) {
+export default function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden>
-        <path d="M14 12h36l4 38a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6L14 12Z" fill="#0a5c46" />
-        <path d="M25 14a7 7 0 0 1 14 0" fill="none" stroke="#F9EFDB" strokeWidth="4" />
-        <path d="M22 28a10 10 0 0 1 15-4" fill="none" stroke="#F9EFDB" strokeWidth="4" strokeLinecap="round" />
-        <path d="M37 20v6h-6" fill="none" stroke="#F9EFDB" strokeWidth="4" strokeLinecap="round" />
-        <path d="M42 38a10 10 0 0 1-15 4" fill="none" stroke="#39d353" strokeWidth="4" strokeLinecap="round" />
-        <path d="M27 46v-6h6" fill="none" stroke="#39d353" strokeWidth="4" strokeLinecap="round" />
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden className="shrink-0 drop-shadow-sm">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#C0502A" />
+        <path d="M20 18h24l2.5 26a4.5 4.5 0 0 1-4.5 5H22a4.5 4.5 0 0 1-4.5-5L20 18Z" fill="#F3ECE4" />
+        <path d="M27 18a5 5 0 0 1 10 0" fill="none" stroke="#F3ECE4" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M25 30a7.5 7.5 0 0 1 10.5-3.4" fill="none" stroke="#2B211C" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M36.5 23.2v4.6h-4.6" fill="none" stroke="#2B211C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M39 40a7.5 7.5 0 0 1-10.5 3.4" fill="none" stroke="#C0502A" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M27.5 46.8v-4.6h4.6" fill="none" stroke="#C0502A" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      {!compact && (
-        <span className="leading-none">
-          <span className="text-2xl font-extrabold tracking-tight text-[#F9EFDB]">Re<span className="text-[#39d353]">Loop</span></span>
-          <span className="block text-[10px] tracking-[0.18em] text-[#F9EFDB]/70">REUSE. RESELL. REPEAT.</span>
-        </span>
-      )}
+      <span className={`font-display text-[26px] font-bold leading-none tracking-tight ${light ? "text-[#F3ECE4]" : "text-[#2B211C]"}`}>
+        Re<span className="text-[#C0502A]">Loop</span>
+      </span>
     </span>
   );
 }

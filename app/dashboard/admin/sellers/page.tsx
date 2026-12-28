@@ -32,11 +32,11 @@ export default function AdminSellers() {
     {err && <Empty title="Couldn't load applications" hint={err} />}
     {!apps && !err && <Skeleton className="h-48" />}
     <div className="space-y-3">{apps?.map(a => (
-      <div key={a._id} className="rounded-2xl border border-[#0c5546] bg-[#04382E] p-4">
+      <div key={a._id} className="rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-4">
         <div className="flex flex-wrap items-center gap-2"><b>{a.businessName}</b><Badge v={a.status} />
-          <span className="text-sm text-[#F9EFDB]/60">{a.user?.name} · {a.user?.email}</span></div>
-        <p className="mt-1 text-sm text-[#F9EFDB]/70">{a.businessDescription}</p>
-        <p className="text-xs text-[#F9EFDB]/50">NID/document: {a.nidOrDocument || "—"} · {new Date(a.createdAt).toLocaleDateString()}</p>
+          <span className="text-sm text-[#2B211C]/60">{a.user?.name} · {a.user?.email}</span></div>
+        <p className="mt-1 text-sm text-[#2B211C]/70">{a.businessDescription}</p>
+        <p className="text-xs text-[#2B211C]/50">NID/document: {a.nidOrDocument || "—"} · {new Date(a.createdAt).toLocaleDateString()}</p>
         {a.status === "pending" && <div className="mt-3 flex gap-2">
           <button className={btn} onClick={() => review(a._id, "approved")}>Approve</button>
           <button className="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white" onClick={() => review(a._id, "rejected")}>Reject</button></div>}
@@ -44,12 +44,12 @@ export default function AdminSellers() {
       {apps?.length === 0 && <Empty title="No applications" hint="New seller applications will appear here." />}</div>
     <h2 className="mt-8 font-bold">Seller Accounts</h2>
     <div className="mt-3 space-y-2">{sellers?.map((u: any) => (
-      <div key={u._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#0c5546] bg-[#04382E] p-3 text-sm">
-        <b>{u.businessName || u.name}</b><span className="text-[#F9EFDB]/60">{u.email}</span><Badge v={u.sellerStatus} />{u.isBanned && <span className="text-red-300">banned</span>}
+      <div key={u._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DECBB4] bg-[#FFFBF4] p-3 text-sm">
+        <b>{u.businessName || u.name}</b><span className="text-[#2B211C]/60">{u.email}</span><Badge v={u.sellerStatus} />{u.isBanned && <span className="text-red-300">banned</span>}
         <span className="ml-auto flex gap-2">
-          <Link href={`/shop?sellerId=${u._id}`} className="rounded-lg border border-[#F9EFDB]/30 px-3 py-2 hover:bg-white/10">Listings</Link>
-          <button className="rounded-lg border border-[#F9EFDB]/30 px-3 py-2 hover:bg-white/10" onClick={() => patchUser(u._id, { isBanned: !u.isBanned }, u.isBanned ? "Seller unbanned" : "Seller banned")}>{u.isBanned ? "Unban" : "Suspend/Ban"}</button>
+          <Link href={`/shop?sellerId=${u._id}`} className="rounded-lg border border-[#2B211C]/30 px-3 py-2 hover:bg-[#EFE6DA]">Listings</Link>
+          <button className="rounded-lg border border-[#2B211C]/30 px-3 py-2 hover:bg-[#EFE6DA]" onClick={() => patchUser(u._id, { isBanned: !u.isBanned }, u.isBanned ? "Seller unbanned" : "Seller banned")}>{u.isBanned ? "Unban" : "Suspend/Ban"}</button>
         </span>
-      </div>))}{sellers?.length === 0 && <p className="text-sm text-[#F9EFDB]/55">No seller accounts yet.</p>}</div>
+      </div>))}{sellers?.length === 0 && <p className="text-sm text-[#2B211C]/55">No seller accounts yet.</p>}</div>
   </div>;
 }

@@ -25,15 +25,15 @@ export function useMe() {
   useEffect(reload, [!!session?.user, isPending]); // eslint-disable-line
   return { me, sessionUser: session?.user || null, loading: isPending || loading, error, reload, signedIn: !!session?.user };
 }
-export const btn = "inline-flex items-center justify-center gap-2 rounded-lg bg-[#C12589] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#a61e72] disabled:opacity-50 disabled:cursor-not-allowed";
-export const btnGhost = "inline-flex items-center justify-center gap-2 rounded-lg border border-[#F9EFDB]/30 px-4 py-2.5 text-sm font-semibold text-[#F9EFDB] transition hover:bg-white/10 disabled:opacity-50";
-export const inputCls = "w-full rounded-lg border border-[#0c5546] bg-[#04382E] px-3 py-2.5 text-sm text-[#F9EFDB] placeholder:text-[#F9EFDB]/40 outline-none focus:border-[#C12589]";
-export const cardCls = "rounded-2xl border border-[#0c5546] bg-[#04382E] p-5 shadow-sm";
-export const Skeleton = ({ className = "h-40" }: { className?: string }) => <div className={`animate-pulse rounded-2xl bg-white/10 ${className}`} />;
+export const btn = "inline-flex items-center justify-center gap-2 rounded-lg bg-[#C0502A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#9E3F1E] disabled:opacity-50 disabled:cursor-not-allowed";
+export const btnGhost = "inline-flex items-center justify-center gap-2 rounded-lg border border-[#2B211C]/30 px-4 py-2.5 text-sm font-semibold text-[#2B211C] transition hover:bg-[#EFE6DA] disabled:opacity-50";
+export const inputCls = "w-full rounded-lg border border-[#DECBB4] bg-[#FFFBF4] px-3 py-2.5 text-sm text-[#2B211C] placeholder:text-[#2B211C]/40 outline-none focus:border-[#C0502A]";
+export const cardCls = "rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-5 shadow-sm";
+export const Skeleton = ({ className = "h-40" }: { className?: string }) => <div className={`animate-pulse rounded-2xl bg-[#E9DFCE] ${className}`} />;
 export function Empty({ title, hint, action }: any) {
-  return <div className="rounded-2xl border border-dashed border-[#F9EFDB]/25 p-10 text-center">
-    <p className="text-lg font-semibold text-[#F9EFDB]">{title}</p>
-    {hint && <p className="mt-1 text-sm text-[#F9EFDB]/60">{hint}</p>}
+  return <div className="rounded-2xl border border-dashed border-[#2B211C]/25 p-10 text-center">
+    <p className="text-lg font-semibold text-[#2B211C]">{title}</p>
+    {hint && <p className="mt-1 text-sm text-[#2B211C]/60">{hint}</p>}
     {action && <div className="mt-4">{action}</div>}
   </div>;
 }

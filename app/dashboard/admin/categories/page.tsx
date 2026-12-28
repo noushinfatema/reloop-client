@@ -30,7 +30,7 @@ export default function AdminCategories() {
   return <div>
     <PageTitle title="Manage Categories" sub="Full CRUD. Categories with listings are protected from deletion." />
     {err && <Empty title="Couldn't load categories" hint={err} />}
-    <form onSubmit={save} className="mb-5 grid gap-2 rounded-2xl border border-[#0c5546] bg-[#04382E] p-4 sm:grid-cols-3">
+    <form onSubmit={save} className="mb-5 grid gap-2 rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-4 sm:grid-cols-3">
       <input className={inputCls} placeholder="Name *" required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
       <input className={inputCls} placeholder="Description" value={f.description} onChange={e => setF({ ...f, description: e.target.value })} />
       <input className={inputCls} placeholder="Image URL" value={f.image} onChange={e => setF({ ...f, image: e.target.value })} />
@@ -38,8 +38,8 @@ export default function AdminCategories() {
     </form>
     {!rows && !err && <Skeleton className="h-40" />}
     <div className="space-y-2">{rows?.map(c => (
-      <div key={c._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#0c5546] bg-[#04382E] p-3 text-sm">
-        <b>{c.name}</b><span className="text-[#F9EFDB]/60">{c.description}</span><span className="text-xs">{c.listingCount || 0} listings · {c.isActive === false ? "inactive" : "active"}</span>
+      <div key={c._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DECBB4] bg-[#FFFBF4] p-3 text-sm">
+        <b>{c.name}</b><span className="text-[#2B211C]/60">{c.description}</span><span className="text-xs">{c.listingCount || 0} listings · {c.isActive === false ? "inactive" : "active"}</span>
         <span className="ml-auto flex gap-2">
           <button className={btnGhost} onClick={() => { setEditId(c._id); setF({ name: c.name, description: c.description || "", image: c.image || "" }); }}>Edit</button>
           <button className={btnGhost} onClick={() => toggle(c)}>{c.isActive === false ? "Activate" : "Deactivate"}</button>

@@ -31,7 +31,7 @@ export default function ListingForm({ initial, id }: { initial?: any; id?: strin
     } catch (err: any) { toast(err.message, false); } finally { setBusy(false); }
   }
   return (
-    <form onSubmit={submit} className="max-w-2xl space-y-3 rounded-2xl border border-[#0c5546] bg-[#04382E] p-5">
+    <form onSubmit={submit} className="max-w-2xl space-y-3 rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-5">
       <input className={inputCls} placeholder="Title *" value={f.title} onChange={e => setF({ ...f, title: e.target.value })} required />
       <textarea className={inputCls} rows={4} placeholder="Description *" value={f.description} onChange={e => setF({ ...f, description: e.target.value })} required />
       <div className="grid gap-3 sm:grid-cols-2">
@@ -45,7 +45,7 @@ export default function ListingForm({ initial, id }: { initial?: any; id?: strin
         <input className={inputCls} placeholder="Location (e.g. Dhaka)" value={f.location} onChange={e => setF({ ...f, location: e.target.value })} />
       </div>
       <textarea className={inputCls} rows={3} placeholder={"Image URLs — one per line"} value={f.images} onChange={e => setF({ ...f, images: e.target.value })} />
-      <p className="text-xs text-[#F9EFDB]/55">{id ? "Editing an approved listing sends it back to pending for review." : "New listings start as pending and go public only after admin approval."}</p>
+      <p className="text-xs text-[#2B211C]/55">{id ? "Editing an approved listing sends it back to pending for review." : "New listings start as pending and go public only after admin approval."}</p>
       <div className="flex gap-2"><button disabled={busy} className={btn}>{busy ? "Saving…" : id ? "Save Changes" : "Submit for Approval"}</button>
         <button type="button" className={btnGhost} onClick={() => router.push("/dashboard/seller/listings")}>Cancel</button></div>
     </form>

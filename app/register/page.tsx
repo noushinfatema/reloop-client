@@ -28,8 +28,8 @@ export default function RegisterPage() {
   }
   return (
     <div className="mx-auto max-w-md px-4 py-14">
-      <div className="rounded-3xl border border-[#0c5546] bg-[#04382E] p-7 shadow-xl">
-        <h1 className="text-2xl font-bold">Create your account</h1><p className="mt-1 text-sm text-[#F9EFDB]/60">Buy instantly — or register to sell (admin approval required).</p>
+      <div className="rounded-3xl border border-[#DECBB4] bg-[#FFFBF4] p-7 shadow-xl">
+        <h1 className="text-2xl font-bold">Create your account</h1><p className="mt-1 text-sm text-[#2B211C]/60">Buy instantly — or register to sell (admin approval required).</p>
         <form onSubmit={submit} className="mt-5 space-y-3">
           <input className={inputCls} placeholder="Full name" required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
           <input className={inputCls} type="email" placeholder="Email" required value={f.email} onChange={e => setF({ ...f, email: e.target.value })} />
@@ -39,15 +39,15 @@ export default function RegisterPage() {
             <label className="text-sm font-medium">I want to…</label>
             <div className="mt-1 grid grid-cols-2 gap-2">
               {[["user", "🛒 Buy"], ["seller", "🏪 Sell"]].map(([v, label]) => (
-                <button type="button" key={v} onClick={() => setF({ ...f, role: v })} className={`rounded-lg border px-3 py-2.5 text-sm font-semibold ${f.role === v ? "border-[#C12589] bg-[#C12589] text-white" : "border-[#0c5546] hover:bg-white/10"}`}>{label}</button>))}
+                <button type="button" key={v} onClick={() => setF({ ...f, role: v })} className={`rounded-lg border px-3 py-2.5 text-sm font-semibold ${f.role === v ? "border-[#C0502A] bg-[#C0502A] text-white" : "border-[#DECBB4] hover:bg-[#EFE6DA]"}`}>{label}</button>))}
             </div>
-            {f.role === "seller" && <p className="mt-1 text-xs text-[#F9EFDB]/55">Seller accounts start as “pending” and must be approved by an admin before listing.</p>}
+            {f.role === "seller" && <p className="mt-1 text-xs text-[#2B211C]/55">Seller accounts start as “pending” and must be approved by an admin before listing.</p>}
           </div>
           {errs.length > 0 && <div className="rounded-lg bg-red-500/15 p-3 text-sm text-red-300">{errs.map(x => <p key={x}>• {x}</p>)}</div>}
           <button disabled={busy} className={`${btn} w-full`}>{busy ? "Creating…" : "Register"}</button>
         </form>
-        <button className="mt-3 w-full rounded-lg border border-[#F9EFDB]/25 py-2.5 text-sm font-semibold hover:bg-white/10" onClick={() => signIn.social({ provider: "google", callbackURL: "/dashboard/user" })}>Continue with Google</button>
-        <p className="mt-4 text-center text-sm text-[#F9EFDB]/60">Already have an account? <Link href="/login" className="font-semibold text-[#39d353] hover:underline">Login</Link></p>
+        <button className="mt-3 w-full rounded-lg border border-[#2B211C]/25 py-2.5 text-sm font-semibold hover:bg-[#EFE6DA]" onClick={() => signIn.social({ provider: "google", callbackURL: "/dashboard/user" })}>Continue with Google</button>
+        <p className="mt-4 text-center text-sm text-[#2B211C]/60">Already have an account? <Link href="/login" className="font-semibold text-[#C0502A] hover:underline">Login</Link></p>
       </div>
     </div>
   );

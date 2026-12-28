@@ -20,12 +20,12 @@ export default function UserOverview() {
       </div>
       <h2 className="mt-8 font-bold">Recent Orders</h2>
       {d.recentOrders?.length ? <div className="mt-3 space-y-2">{d.recentOrders.map((o: any) => (
-        <div key={o._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#0c5546] bg-[#04382E] p-3 text-sm">
+        <div key={o._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DECBB4] bg-[#FFFBF4] p-3 text-sm">
           <span className="font-semibold">{o.listing?.title || "Order"}</span><span>{fmtPrice(o.amount)}</span><Badge v={o.paymentStatus} /><Badge v={o.status} />
-          <Link href={`/dashboard/user/orders/${o._id}`} className="ml-auto font-semibold text-[#39d353] hover:underline">View →</Link>
+          <Link href={`/dashboard/user/orders/${o._id}`} className="ml-auto font-semibold text-[#C0502A] hover:underline">View →</Link>
         </div>))}</div> : <div className="mt-3"><Empty title="No orders yet" hint="Browse listings and buy your first item." action={<Link href="/shop" className={btnGhost}>Browse</Link>} /></div>}
       <h2 className="mt-8 font-bold">Recent Reviews</h2>
-      <div className="mt-3 space-y-2">{d.recentReviews?.length ? d.recentReviews.map((r: any) => <div key={r._id} className="rounded-xl border border-[#0c5546] bg-[#04382E] p-3 text-sm"><span className="text-amber-300">{"★".repeat(r.rating)}</span> {r.comment}</div>) : <p className="text-sm text-[#F9EFDB]/55">No reviews yet.</p>}</div>
+      <div className="mt-3 space-y-2">{d.recentReviews?.length ? d.recentReviews.map((r: any) => <div key={r._id} className="rounded-xl border border-[#DECBB4] bg-[#FFFBF4] p-3 text-sm"><span className="text-amber-300">{"★".repeat(r.rating)}</span> {r.comment}</div>) : <p className="text-sm text-[#2B211C]/55">No reviews yet.</p>}</div>
     </div>
   );
 }

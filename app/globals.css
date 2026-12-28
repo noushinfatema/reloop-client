@@ -5,7 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
+    --font-heading: var(--font-display);
+    --font-display: var(--font-display);
     --font-sans: var(--font-sans);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -48,24 +49,24 @@
 }
 
 :root {
-    --background: #012A23;
-    --foreground: #F9EFDB;
-    --card: #04382E;
-    --card-foreground: #F9EFDB;
-    --popover: #04382E;
-    --popover-foreground: #F9EFDB;
-    --primary: #C12589;
+    --background: #F3ECE4;
+    --foreground: #2B211C;
+    --card: #FFFBF4;
+    --card-foreground: #2B211C;
+    --popover: #FFFBF4;
+    --popover-foreground: #2B211C;
+    --primary: #C0502A;
     --primary-foreground: #ffffff;
-    --secondary: #064437;
+    --secondary: #EFE6DA;
     --secondary-foreground: oklch(0.205 0 0);
-    --muted: #064437;
-    --muted-foreground: #d8cdb2;
-    --accent: #064437;
-    --accent-foreground: #F9EFDB;
+    --muted: #EFE6DA;
+    --muted-foreground: #8A6A58;
+    --accent: #EFE6DA;
+    --accent-foreground: #2B211C;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: #0c5546;
-    --input: #0c5546;
-    --ring: #C12589;
+    --border: #DECBB4;
+    --input: #DECBB4;
+    --ring: #C0502A;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -127,5 +128,8 @@
     @apply font-sans;
     }
 }
-body{background:#012A23;color:#F9EFDB}
-input,select,textarea{background:#04382E;color:#F9EFDB}
+body{background:#F3ECE4;color:#2B211C}
+input,select,textarea{color:#2B211C}
+
+h1,h2,h3{font-family:var(--font-display)}
+::selection{background:#C0502A;color:#fff}

@@ -24,7 +24,7 @@ export default function AdminListings() {
     if (!window.confirm("Remove this listing permanently from public view? Order history is kept.")) return;
     try { await api(`/api/listings/${id}`, { method: "DELETE" }); toast("Listing removed"); load(d?.page || 1); } catch (e: any) { toast(e.message, false); }
   }
-  const b = "rounded-lg border border-[#F9EFDB]/30 px-3 py-1.5 text-xs font-semibold hover:bg-white/10";
+  const b = "rounded-lg border border-[#2B211C]/30 px-3 py-1.5 text-xs font-semibold hover:bg-[#EFE6DA]";
   return <div>
     <PageTitle title="Manage Listings" sub="Approve, reject, feature or remove listings." />
     <div className="mb-4 flex flex-wrap gap-2">
@@ -32,15 +32,15 @@ export default function AdminListings() {
       <select className={`${inputCls} max-w-[180px]`} value={status} onChange={e => setStatus(e.target.value)}>
         <option value="">All statuses</option>{["pending", "approved", "rejected", "sold", "active"].map(s => <option key={s} value={s}>{s}</option>)}
       </select>
-      <button className="rounded-lg bg-[#C12589] px-4 font-semibold text-white" onClick={() => load()}>Filter</button>
+      <button className="rounded-lg bg-[#C0502A] px-4 font-semibold text-white" onClick={() => load()}>Filter</button>
     </div>
     {err && <Empty title="Couldn't load listings" hint={err} />}
     {!d && !err && <Skeleton className="h-64" />}
     <div className="space-y-2">{d?.listings?.map((l: any) => (
-      <div key={l._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#0c5546] bg-[#04382E] p-3 text-sm">
+      <div key={l._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DECBB4] bg-[#FFFBF4] p-3 text-sm">
         <img src={l.images?.[0] || ""} alt="" className="h-12 w-16 rounded-lg object-cover" />
         <div className="min-w-0 flex-1"><Link href={`/listings/${l._id}`} className="font-semibold hover:underline">{l.title}</Link>
-          <p className="text-xs text-[#F9EFDB]/55">{fmtPrice(l.price)} · {l.seller?.name} · {l.location} · 👁 {l.views || 0}</p></div>
+          <p className="text-xs text-[#2B211C]/55">{fmtPrice(l.price)} · {l.seller?.name} · {l.location} · 👁 {l.views || 0}</p></div>
         <Badge v={l.status} />{l.isFeatured && <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-xs font-semibold text-amber-300">Featured</span>}
         <span className="flex flex-wrap gap-1.5">
           <button className={`${b} !bg-green-600 !border-green-600 text-white`} onClick={() => act(l._id, { status: "approved" }, "Listing approved")}>Approve</button>
@@ -50,6 +50,6 @@ export default function AdminListings() {
         </span>
       </div>))}
       {d?.listings?.length === 0 && <Empty title="No listings match" hint="Adjust search/status filters." />}</div>
-    {d && d.totalPages > 1 && <div className="mt-4 flex gap-2"><button disabled={d.page <= 1} onClick={() => load(d.page - 1)} className="rounded-lg border border-[#F9EFDB]/30 px-4 py-2 text-sm disabled:opacity-40">Prev</button><span className="py-2 text-sm">Page {d.page}/{d.totalPages}</span><button disabled={d.page >= d.totalPages} onClick={() => load(d.page + 1)} className="rounded-lg border border-[#F9EFDB]/30 px-4 py-2 text-sm disabled:opacity-40">Next</button></div>}
+    {d && d.totalPages > 1 && <div className="mt-4 flex gap-2"><button disabled={d.page <= 1} onClick={() => load(d.page - 1)} className="rounded-lg border border-[#2B211C]/30 px-4 py-2 text-sm disabled:opacity-40">Prev</button><span className="py-2 text-sm">Page {d.page}/{d.totalPages}</span><button disabled={d.page >= d.totalPages} onClick={() => load(d.page + 1)} className="rounded-lg border border-[#2B211C]/30 px-4 py-2 text-sm disabled:opacity-40">Next</button></div>}
   </div>;
 }

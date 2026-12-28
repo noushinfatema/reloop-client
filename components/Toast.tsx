@@ -17,7 +17,7 @@ export default function Toaster() {
   return (
     <div className="fixed right-4 top-20 z-[100] flex flex-col gap-2">
       {items.map(t => (
-        <div key={t.id} className={`rounded-xl px-4 py-3 text-sm shadow-lg ${t.ok ? "bg-[#C12589] text-white" : "bg-red-600 text-white"}`}>{t.message}</div>
+        <div key={t.id} className={`rounded-xl px-4 py-3 text-sm shadow-lg ${t.ok ? "bg-[#C0502A] text-white" : "bg-red-600 text-white"}`}>{t.message}</div>
       ))}
     </div>
   );

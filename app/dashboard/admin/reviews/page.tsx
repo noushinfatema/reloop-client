@@ -17,9 +17,9 @@ export default function AdminReviews() {
     {err && <Empty title="Couldn't load reviews" hint={err} />}
     {!rows && !err && <Skeleton className="h-48" />}
     <div className="space-y-2">{rows?.map((r: any) => (
-      <div key={r._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#0c5546] bg-[#04382E] p-3 text-sm">
+      <div key={r._id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DECBB4] bg-[#FFFBF4] p-3 text-sm">
         <span className="text-amber-300">{"★".repeat(r.rating)}</span><span className="min-w-0 flex-1">{r.comment}</span>
-        <span className="text-xs text-[#F9EFDB]/50">{new Date(r.createdAt).toLocaleDateString()}</span>
+        <span className="text-xs text-[#2B211C]/50">{new Date(r.createdAt).toLocaleDateString()}</span>
         <button className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white" onClick={() => del(r._id)}>Remove</button>
       </div>))}
       {rows?.length === 0 && <Empty title="No reviews" hint="Buyer reviews will appear here." />}</div>

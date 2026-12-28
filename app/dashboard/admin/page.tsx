@@ -6,9 +6,9 @@ import { Skeleton, Empty } from "@/lib/useMe";
 
 function Bars({ rows, title }: any) {
   const max = Math.max(1, ...rows.map((r: any) => r.count || 0));
-  return <div className="rounded-2xl border border-[#0c5546] bg-[#04382E] p-4"><h3 className="font-bold">{title}</h3>
-    {rows.length === 0 ? <p className="mt-2 text-sm text-[#F9EFDB]/55">No data yet.</p> : rows.slice(-12).map((r: any) => (
-      <div key={r.month} className="mt-2 flex items-center gap-2 text-xs"><span className="w-16">{r.month}</span><div className="h-4 flex-1 rounded bg-white/10"><div className="h-4 rounded bg-[#C12589]" style={{ width: `${Math.round(((r.count || 0) / max) * 100)}%` }} /></div><span>{r.count}</span></div>))}
+  return <div className="rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-4"><h3 className="font-bold">{title}</h3>
+    {rows.length === 0 ? <p className="mt-2 text-sm text-[#2B211C]/55">No data yet.</p> : rows.slice(-12).map((r: any) => (
+      <div key={r.month} className="mt-2 flex items-center gap-2 text-xs"><span className="w-16">{r.month}</span><div className="h-4 flex-1 rounded bg-[#E9DFCE]"><div className="h-4 rounded bg-[#C0502A]" style={{ width: `${Math.round(((r.count || 0) / max) * 100)}%` }} /></div><span>{r.count}</span></div>))}
   </div>;
 }
 export default function AdminOverview() {
@@ -32,11 +32,11 @@ export default function AdminOverview() {
         <Bars rows={d.monthlyListings || []} title="Monthly Listings" />
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <div className="rounded-2xl border border-[#0c5546] bg-[#04382E] p-4"><h3 className="font-bold">Listing Status</h3>
+        <div className="rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-4"><h3 className="font-bold">Listing Status</h3>
           {d.statusDistribution?.map((s: any) => <p key={s.status} className="mt-1 flex justify-between text-sm capitalize"><span>{s.status}</span><b>{s.count}</b></p>)}</div>
-        <div className="rounded-2xl border border-[#0c5546] bg-[#04382E] p-4"><h3 className="font-bold">Popular Categories</h3>
+        <div className="rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-4"><h3 className="font-bold">Popular Categories</h3>
           {d.popularCategories?.map((c: any) => <p key={c.name} className="mt-1 flex justify-between text-sm"><span>{c.name}</span><b>{c.count}</b></p>)}</div>
-        <div className="rounded-2xl border border-[#0c5546] bg-[#04382E] p-4"><h3 className="font-bold">Seller Applications</h3>
+        <div className="rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-4"><h3 className="font-bold">Seller Applications</h3>
           {d.sellerTrends?.map((s: any) => <p key={s.status} className="mt-1 flex justify-between text-sm capitalize"><span>{s.status}</span><b>{s.count}</b></p>)}
           <p className="mt-2 text-sm">Monthly revenue (latest): <b>{fmtPrice(d.monthlyRevenue?.slice(-1)[0]?.revenue || 0)}</b></p></div>
       </div>

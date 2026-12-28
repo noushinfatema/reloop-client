@@ -24,8 +24,8 @@ function ShopInner() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       <h1 className="text-3xl font-bold">Browse Listings</h1>
-      <p className="text-sm text-[#F9EFDB]/60">Server-side search, filters &amp; pagination — synced with the URL.</p>
-      <div className="mt-5 grid gap-3 rounded-2xl border border-[#0c5546] bg-[#04382E] p-4 md:grid-cols-4">
+      <p className="text-sm text-[#2B211C]/60">Server-side search, filters &amp; pagination — synced with the URL.</p>
+      <div className="mt-5 grid gap-3 rounded-2xl border border-[#DECBB4] bg-[#FFFBF4] p-4 md:grid-cols-4">
         <input className={inputCls} placeholder="Search title / description…" defaultValue={sp.get("search") || ""} key={sp.get("search") || ""} onKeyDown={e => { if (e.key === "Enter") set("search", (e.target as HTMLInputElement).value); }} />
         <select className={inputCls} value={sp.get("category") || ""} onChange={e => set("category", e.target.value)}>
           <option value="">All categories</option>{cats.map(c => <option key={c._id} value={c._id}>{c.name}</option>)}
@@ -48,9 +48,9 @@ function ShopInner() {
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{data?.listings?.map((l: any) => <ListingCard key={l._id} l={l} />)}</div>
       {data && data.totalPages > 1 && (
         <div className="mt-8 flex items-center justify-center gap-2">
-          <button disabled={data.page <= 1} onClick={() => set("page", String(data.page - 1))} className="rounded-lg border border-[#F9EFDB]/30 px-4 py-2 text-sm disabled:opacity-40">← Prev</button>
+          <button disabled={data.page <= 1} onClick={() => set("page", String(data.page - 1))} className="rounded-lg border border-[#2B211C]/30 px-4 py-2 text-sm disabled:opacity-40">← Prev</button>
           <span className="text-sm">Page {data.page} of {data.totalPages} · {data.total} results</span>
-          <button disabled={data.page >= data.totalPages} onClick={() => set("page", String(data.page + 1))} className="rounded-lg border border-[#F9EFDB]/30 px-4 py-2 text-sm disabled:opacity-40">Next →</button>
+          <button disabled={data.page >= data.totalPages} onClick={() => set("page", String(data.page + 1))} className="rounded-lg border border-[#2B211C]/30 px-4 py-2 text-sm disabled:opacity-40">Next →</button>
         </div>
       )}
     </div>

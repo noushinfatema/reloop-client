@@ -38,11 +38,11 @@ function Inner() {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center">
-      <div className="rounded-3xl border border-[#0c5546] bg-[#04382E] p-8">
-        {state === "verifying" && <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-[#C12589]" />}
+      <div className="rounded-3xl border border-[#DECBB4] bg-[#FFFBF4] p-8">
+        {state === "verifying" && <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#2B211C]/20 border-t-[#C0502A]" />}
         <h1 className="mt-4 text-2xl font-bold">{state === "paid" ? "🎉 Payment Successful" : state === "verifying" ? "Verifying…" : "Payment Not Confirmed"}</h1>
-        <p className="mt-2 text-sm text-[#F9EFDB]/70">{msg}</p>
-        {orderId && <p className="mt-3 text-xs text-[#F9EFDB]/50">Order: {orderId}</p>}
+        <p className="mt-2 text-sm text-[#2B211C]/70">{msg}</p>
+        {orderId && <p className="mt-3 text-xs text-[#2B211C]/50">Order: {orderId}</p>}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Link href="/dashboard/user/orders" className={btn}>My Orders</Link>
           <Link href="/shop" className={btnGhost}>Continue Shopping</Link>
